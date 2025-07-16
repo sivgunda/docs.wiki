@@ -1,34 +1,8 @@
 Architecture Diagram: IDMC R360 Data Access via IBM API Connect & AWS Lambda (ALB Fronted) 📈
 This revised diagram illustrates a robust and secure architecture for IDMC R360 users to access and retrieve data, specifically emphasizing an Application Load Balancer (ALB) directly fronting AWS Lambda-powered APIs. This setup ensures scalability, security, and efficient data handling for both small and large result sets.
 
-```
-graph TD
-    subgraph User Access Layer
-        A[IDMC R360 Users] -- Calls API --> B(IBM API Connect)
-    end
+<img width="3112" height="3840" alt="R360_step_by_step" src="https://github.com/user-attachments/assets/bf3ee297-a9d0-4ec7-8459-d809cd9959d8" />
 
-    subgraph AWS Cloud Environment
-        subgraph API & Compute Layer
-            B -- Routes Request --> C(AWS Application Load Balancer - ALB)
-            C -- Triggers Lambda Function URL or Target Group --> D[AWS Lambda Powered API]
-        end
-
-        subgraph Security & Storage Layer
-            D -- Fetches Secret --> E(AWS Secrets Manager)
-            D -- Writes Large Results --> F(AWS S3 Bucket)
-        end
-    end
-
-    subgraph Informatica Cloud
-        G(IDMC R360 SaaS Solution APIs)
-    end
-
-    E -- Contains API Key/Credentials --> G
-    D -- API Calls --> G
-
-    F -- Provides Download Link/Direct Access --> B
-    B -- Presents Download Option --> A
-```
 Architecture Breakdown:
 IDMC R360 Users (A):
 
